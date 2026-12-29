@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-cream: #FAF6EE;
+  --color-cream-soft: #F4EEE2;
+  --color-sand: #ECE3D3;
+  --color-linen: #DFD3BE;
+
+  --color-forest: #1B3022;
+  --color-forest-mid: #284632;
+  --color-forest-deep: #132218;
+
+  --color-gold: #C6831E;
+  --color-gold-bright: #E5AA3E;
+  --color-amber-deep: #965710;
+  --color-terracotta: #B65A35;
+
+  --color-espresso: #211A14;
+  --color-muted: #5F5449;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F4EEE2;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C9B89D;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A99372;
+  }
+}
+
+/* Luminous golden sheen animation */
+@keyframes goldShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-gold {
+  background: linear-gradient(
+    90deg,
+    #1B3022 0%,
+    #C6831E 35%,
+    #E5AA3E 50%,
+    #C6831E 65%,
+    #1B3022 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7s linear infinite;
+}
+
+@keyframes slowKenBurns {
+  0% { transform: scale(1.0) translate(0%, 0%); }
+  50% { transform: scale(1.07) translate(-1%, -0.8%); }
+  100% { transform: scale(1.0) translate(0%, 0%); }
+}
+
+.ken-burns {
+  animation: slowKenBurns 22s ease-in-out infinite;
+}
+
+@keyframes dripPulse {
+  0% { transform: translateY(-6px) scaleY(0.8); opacity: 0; }
+  35% { opacity: 1; }
+  75% { transform: translateY(14px) scaleY(1.1); opacity: 1; }
+  100% { transform: translateY(26px) scaleY(0.9); opacity: 0; }
+}
+
+.oil-drip {
+  animation: dripPulse 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(33, 26, 20, 0.035) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+/* Hide scrollbars inside horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
